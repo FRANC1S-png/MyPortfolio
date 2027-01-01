@@ -33,112 +33,39 @@ const windowBox4 = document.getElementById("folderWindow4");
 const closeBtn4 = document.getElementById("closeWin4");
 const folderWindow4 = document.getElementById('folderWindow4');
 const folderHeader4 = document.getElementById('folderHeader4');
-let offsetX = 0, offsetY = 0, IsDragging = false;
+function enableWindowDrag(windowEl, headerEl) {
+  let dragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
 
-// -----------------------------
-// Dragging System
-// -----------------------------
+  headerEl.addEventListener("mousedown", (e) => {
+    if (e.target.closest("button")) return;
 
-folderHeader.addEventListener("mousedown", (e) => {
-    IsDragging = true;
-    // แปลง transform ตำแหน่งจริงเมื่อเริ่มลาก
-    const rect = folderWindow.getBoundingClientRect();
-    folderWindow.style.transform = "none";
-    folderWindow.style.left = rect.left + "px";
-    folderWindow.style.top = rect.top + "px";
-    offsetX = e.clientX - folderWindow.offsetLeft;
-    offsetY = e.clientY - folderWindow.offsetTop;
-});
+    const rect = windowEl.getBoundingClientRect();
+    dragging = true;
+    windowEl.style.transform = "none";
+    windowEl.style.left = rect.left + "px";
+    windowEl.style.top = rect.top + "px";
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    e.preventDefault();
+  });
 
+  document.addEventListener("mousemove", (e) => {
+    if (!dragging) return;
+    windowEl.style.left = (e.clientX - offsetX) + "px";
+    windowEl.style.top = (e.clientY - offsetY) + "px";
+  });
 
+  document.addEventListener("mouseup", () => {
+    dragging = false;
+  });
+}
 
-document.addEventListener("mousemove", (e) => {
-    if (!IsDragging) return;
-    folderWindow.style.left = (e.clientX - offsetX) + "px";
-    folderWindow.style.top = (e.clientY - offsetY) + "px";
-});
-
-document.addEventListener("mouseup", () => {
-    IsDragging = false;
-});
-
-// -----------------------------
-// Dragging System window 2
-// -----------------------------
-
-folderHeader2.addEventListener("mousedown", (e) => {
-    IsDragging = true;
-    // แปลง transform ตำแหน่งจริงเมื่อเริ่มลาก
-    const rect = folderWindow2.getBoundingClientRect();
-    folderWindow2.style.transform = "none";
-    folderWindow2.style.left = rect.left + "px";
-    folderWindow2.style.top = rect.top + "px";
-    offsetX = e.clientX - folderWindow2.offsetLeft;
-    offsetY = e.clientY - folderWindow2.offsetTop;
-});
-
-document.addEventListener("mousemove", (e) => {
-    if (!IsDragging) return;
-    folderWindow2.style.left = (e.clientX - offsetX) + "px";
-    folderWindow2.style.top = (e.clientY - offsetY) + "px";
-});
-
-document.addEventListener("mouseup", () => {
-    IsDragging = false;
-});
-
-// -----------------------------
-// Dragging System window 3
-// -----------------------------
-
-folderHeader3.addEventListener("mousedown", (e) => {
-    IsDragging = true;
-    // แปลง transform ตำแหน่งจริงเมื่อเริ่มลาก
-    const rect = folderWindow3.getBoundingClientRect();
-    folderWindow3.style.transform = "none";
-    folderWindow3.style.left = rect.left + "px";
-    folderWindow3.style.top = rect.top + "px";
-    offsetX = e.clientX - folderWindow3.offsetLeft;
-    offsetY = e.clientY - folderWindow3.offsetTop;
-});
-
-document.addEventListener("mousemove", (e) => {
-    if (!IsDragging) return;
-    folderWindow3.style.left = (e.clientX - offsetX) + "px";
-    folderWindow3.style.top = (e.clientY - offsetY) + "px";
-});
-
-document.addEventListener("mouseup", () => {
-    IsDragging = false;
-});
-
-
-// -----------------------------
-// Dragging System window 4
-// -----------------------------
-
-folderHeader4.addEventListener("mousedown", (e) => {
-    IsDragging = true;
-    // แปลง transform ตำแหน่งจริงเมื่อเริ่มลาก
-    const rect = folderWindow4.getBoundingClientRect();
-    folderWindow4.style.transform = "none";
-    folderWindow4.style.left = rect.left + "px";
-    folderWindow4.style.top = rect.top + "px";
-    offsetX = e.clientX - folderWindow4.offsetLeft;
-    offsetY = e.clientY - folderWindow4.offsetTop;
-});
-
-
-
-document.addEventListener("mousemove", (e) => {
-    if (!IsDragging) return;
-    folderWindow4.style.left = (e.clientX - offsetX) + "px";
-    folderWindow4.style.top = (e.clientY - offsetY) + "px";
-});
-
-document.addEventListener("mouseup", () => {
-    IsDragging = false;
-});
+enableWindowDrag(folderWindow, folderHeader);
+enableWindowDrag(folderWindow2, folderHeader2);
+enableWindowDrag(folderWindow3, folderHeader3);
+enableWindowDrag(folderWindow4, folderHeader4);
 /* =========================
    UPDATE TRANSFORM
 ========================= */
@@ -339,7 +266,7 @@ updateCardTransform();
 
 // double click เปิด
 folder.addEventListener("dblclick", () => {
-  windowBox.style.display = "block";
+  windowBox.style.display = "flex";
 });
 
 // ปิด window
@@ -350,7 +277,7 @@ closeBtn.addEventListener("click", () => {
 folder.addEventListener("touchend", () => {
   const now = Date.now();
   if (now - lastTouchTime < 350) {
-    windowBox.style.display = "block"; // double tap
+    windowBox.style.display = "flex"; // double tap
   }
   lastTouchTime = now;
 });
@@ -359,7 +286,7 @@ folder.addEventListener("touchend", () => {
 // double click เปิด
 
 folder2.addEventListener("dblclick", () => {
-  windowBox2.style.display = "block";
+  windowBox2.style.display = "flex";
 });
 
 // ปิด window
@@ -370,7 +297,7 @@ closeBtn2.addEventListener("click", () => {
 folder2.addEventListener("touchend", () => {
   const now = Date.now();
   if (now - lastTouchTime < 350) {
-    windowBox2.style.display = "block"; // double tap
+    windowBox2.style.display = "flex"; // double tap
   }
   lastTouchTime = now;
 });
@@ -378,7 +305,7 @@ folder2.addEventListener("touchend", () => {
 //-------------Window 3-----------------
 // double click เปิด
 folder3.addEventListener("dblclick", () => {
-  windowBox3.style.display = "block";
+  windowBox3.style.display = "flex";
 });
 
 // ปิด window
@@ -389,7 +316,7 @@ closeBtn3.addEventListener("click", () => {
 folder3.addEventListener("touchend", () => {
   const now = Date.now();
   if (now - lastTouchTime < 350) {
-    windowBox3.style.display = "block"; // double tap
+    windowBox3.style.display = "flex"; // double tap
   }
   lastTouchTime = now;
 });
@@ -397,7 +324,7 @@ folder3.addEventListener("touchend", () => {
 //-------------Window 4-----------------
 // double click เปิด
 folder4.addEventListener("dblclick", () => {
-  windowBox4.style.display = "block";
+  windowBox4.style.display = "flex";
 });
 
 // ปิด window
@@ -408,7 +335,7 @@ closeBtn4.addEventListener("click", () => {
 folder4.addEventListener("touchend", () => {
   const now = Date.now();
   if (now - lastTouchTime < 350) {
-    windowBox4.style.display = "block"; // double tap
+    windowBox4.style.display = "flex"; // double tap
   }
   lastTouchTime = now;
 });
@@ -420,6 +347,7 @@ folder4.addEventListener("touchend", () => {
 function enableTouchDrag(windowEl, headerEl) {
   let startX, startY, offsetX, offsetY, dragging = false;
   headerEl.addEventListener("touchstart", e => {
+    if (e.target.closest("button")) return;
     const t = e.touches[0];
     dragging = true;
     const rect = windowEl.getBoundingClientRect();
@@ -428,14 +356,15 @@ function enableTouchDrag(windowEl, headerEl) {
     windowEl.style.top = rect.top + "px";
     offsetX = t.clientX - windowEl.offsetLeft;
     offsetY = t.clientY - windowEl.offsetTop;
-  }, { passive: true });
+  }, { passive: false });
 
   document.addEventListener("touchmove", e => {
     if (!dragging) return;
+    e.preventDefault();
     const t = e.touches[0];
     windowEl.style.left = (t.clientX - offsetX) + "px";
     windowEl.style.top = (t.clientY - offsetY) + "px";
-  }, { passive: true });
+  }, { passive: false });
   document.addEventListener("touchend", () => {
     dragging = false;
   });

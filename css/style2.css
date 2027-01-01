@@ -519,6 +519,7 @@ html, body, .scene, a, button, [id^="folder"], .window-header, .window-header2, 
   padding: 0 12px;
   cursor: grab;
   user-select: none;
+  touch-action: none;
 }
 
 [id^="closeWin"] {
@@ -536,6 +537,7 @@ html, body, .scene, a, button, [id^="folder"], .window-header, .window-header2, 
 .window-content, .window-content2, .window-content3, .window-content4 {
   display: block;
   flex: 1;
+  min-height: 0;
   overflow-y: auto !important;
   padding: 20px;
   background: white;
@@ -546,6 +548,7 @@ html, body, .scene, a, button, [id^="folder"], .window-header, .window-header2, 
   position: relative;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .window-content p, .window-content2 p, .window-content3 p, .window-content4 p {
